@@ -1,0 +1,32 @@
+# ========================================================
+# 🧱 VERCEL DEPLOY CONFIG FOR MONOREPO (Render + Vercel)
+# ========================================================
+
+# Ignore everything by default
+/*
+
+# ✅ Include frontend (Next.js app)
+!/apps/web
+
+# ✅ Include shared code (used by frontend)
+!/packages/shared
+
+# ========================================================
+# 🚫 Exclude specific unwanted parts
+# ========================================================
+apps/api/**
+apps/ml/**
+docs/**
+browser-extension/**
+play-store/**
+recyclebin/**
+**/*.test.ts
+**/*.test.tsx
+**/__tests__/**
+.replit
+replit.md
+.env.local
+.env.development
+.env
+.env.test
+.env.production

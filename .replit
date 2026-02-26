@@ -1,0 +1,94 @@
+modules = ["nodejs-20", "python-3.11", "web"]
+[agent]
+expertMode = true
+integrations = ["javascript_openai:1.0.0"]
+
+[nix]
+channel = "stable-25_05"
+packages = ["glibcLocales", "libxcrypt", "libyaml"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Next.js Frontend"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Backend API"
+
+[[workflows.workflow]]
+name = "Next.js Frontend"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev:web"
+waitForPort = 5000
+
+[[workflows.workflow]]
+name = "Backend API"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd apps/api && PORT=3001 FRONTEND_URL=https://f3133dae-24e8-4a5b-baca-beaedfab7231-00-2dqyz2bu97hib.kirk.replit.dev npm run dev"
+waitForPort = 3001
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "Install Dependencies"
+author = 49152830
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm install"
+
+[[workflows.workflow]]
+name = "Next.js Frontend (Stable)"
+author = 49234905
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd apps/web && npm run dev"
+
+[[ports]]
+localPort = 3001
+externalPort = 3001
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 35145
+externalPort = 3002
+
+[[ports]]
+localPort = 39085
+externalPort = 3003
+
+[[ports]]
+localPort = 41221
+externalPort = 5173
+
+[[ports]]
+localPort = 46009
+externalPort = 5000
+
+[[ports]]
+localPort = 46221
+externalPort = 3000
